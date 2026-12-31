@@ -398,7 +398,7 @@ const fireHorseYears = [
     <!-- Call to Action Section -->
     <section class="py-20 px-4 bg-ash-950">
       <div class="container mx-auto max-w-4xl text-center">
-        <GlassCard :glow="true" padding="p-12">
+        <GlassCard :glow="true" padding="p-6 sm:p-12">
           <FireText tag="h2" class="text-3xl sm:text-5xl md:text-6xl mb-6">
             Discover Your Fire Horse Connection
           </FireText>

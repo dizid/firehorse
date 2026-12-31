@@ -175,7 +175,7 @@ function formatDate(date: string) {
 
           <!-- Post Header -->
           <header class="mb-8">
-            <h1 class="text-4xl md:text-5xl font-display font-bold fire-text mb-4">
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-display font-bold fire-text mb-4">
               {{ post.title }}
             </h1>
 
