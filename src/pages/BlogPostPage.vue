@@ -5,6 +5,7 @@ import Breadcrumbs from '@/components/ui/Breadcrumbs.vue'
 import { useAnalytics } from '@/composables/useAnalytics'
 import { useSeo, useBreadcrumbSchema } from '@/composables/useSeo'
 import { renderMarkdown } from '@/lib/markdown'
+import { withRetry } from '@/lib/with-retry'
 import type { BlogPost } from '@/types'
 
 // Blog posts live in Neon, not static data, so they need an explicit
@@ -58,8 +59,10 @@ let post: BlogPost | null = null
 let fetchError: string | null = null
 
 try {
-  post = import.meta.env.SSR ? await fetchPostFromDb(slug) : await fetchPostFromApi(slug)
+  post = import.meta.env.SSR ? await withRetry(() => fetchPostFromDb(slug)) : await fetchPostFromApi(slug)
 } catch (err) {
+  // Fail the build instead of publishing an error page
+  if (import.meta.env.SSR) throw err
   fetchError = err instanceof Error ? err.message : 'An error occurred'
 }
 
@@ -172,7 +175,7 @@ function formatDate(date: string) {
 
           <!-- Post Header -->
           <header class="mb-8">
-            <h1 class="text-4xl md:text-5xl font-display font-bold fire-text mb-4">
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-display font-bold fire-text mb-4">
               {{ post.title }}
             </h1>
 
@@ -229,6 +232,17 @@ function formatDate(date: string) {
 
 :deep(.prose-fire h3) {
   font-size: 1.5rem;
+}
+
+/* Long words in headings must not be cut off on small phones */
+@media (max-width: 639px) {
+  :deep(.prose-fire h2) {
+    font-size: 1.5rem;
+  }
+
+  :deep(.prose-fire h3) {
+    font-size: 1.25rem;
+  }
 }
 
 :deep(.prose-fire p) {

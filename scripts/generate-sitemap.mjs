@@ -44,19 +44,15 @@ async function fetchBlogPosts() {
     console.warn('[sitemap] DATABASE_URL not set — sitemap will omit blog posts')
     return []
   }
-  try {
-    const sql = neon(process.env.DATABASE_URL)
-    const rows = await sql`
+  // A failed query stops the build (a sitemap without the database posts is worse)
+  const sql = neon(process.env.DATABASE_URL)
+  const rows = await sql`
       SELECT slug, published_at
       FROM blog_posts
       WHERE is_published = true
       ORDER BY published_at DESC
     `
-    return rows
-  } catch (err) {
-    console.warn('[sitemap] failed to query blog_posts:', err.message)
-    return []
-  }
+  return rows
 }
 
 function urlBlock(loc, lastmod, changefreq, priority) {

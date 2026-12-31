@@ -142,15 +142,15 @@ describe('ZodiacSelector', () => {
   // BIRTHDATE DROPDOWNS
   // ============================================
   describe('Birthdate Dropdowns', () => {
-    it('year select has options from 2026 down to 1924', async () => {
+    it('year select has options from 2027 down to 1924', async () => {
       const wrapper = createWrapper()
       await openBirthdate(wrapper)
 
       const yearSelect = wrapper.findAll('select')[0]!
       const yearOptions = getNonPlaceholderOptions(yearSelect)
-      expect(yearOptions).toHaveLength(2026 - 1924 + 1) // 103 years
+      expect(yearOptions).toHaveLength(2027 - 1924 + 1) // 104 years
 
-      expect(yearOptions[0]!.text()).toBe('2026')
+      expect(yearOptions[0]!.text()).toBe('2027')
       expect(yearOptions[yearOptions.length - 1]!.text()).toBe('1924')
     })
 
