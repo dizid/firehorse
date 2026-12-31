@@ -6,8 +6,9 @@ import { useSeo } from '@/composables/useSeo'
 import type { EncyclopediaArticle } from '@/types'
 
 useSeo({
-  title: 'Fire Horse Encyclopedia — Deep-Dive Articles',
-  description: 'Everything you need to know about the Fire Horse: history, personality traits, cultural significance, famous people, myths, and the 2026 generation.',
+  // useSeo appends " | FireHorse" on every page except the home page
+  title: 'Fire Horse Meaning, Traits, 1966 History & Myths',
+  description: 'Explore Fire Horse history, traditional personality traits, the 1966 Hinoeuma birth-rate drop, famous Fire Horses and cultural myths in one guide.',
   path: '/encyclopedia',
 })
 

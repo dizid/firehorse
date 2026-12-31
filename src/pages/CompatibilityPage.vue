@@ -12,8 +12,9 @@ import type { ZodiacAnimal, ZodiacElement, CompatibilityResult as CompatibilityR
 const { trackCompatibilityComplete } = useAnalytics()
 
 useSeo({
-  title: 'Chinese Zodiac Compatibility Checker',
-  description: 'Check your zodiac compatibility with the Fire Horse. Select your animal sign and element to discover your compatibility score and relationship insights.',
+  // useSeo appends " | FireHorse" on every page except the home page
+  title: 'Fire Horse Compatibility Checker: All 12 Signs',
+  description: 'Check your Chinese zodiac compatibility with the Fire Horse. Pick your animal sign and element to see your match score and traditional insights.',
   path: '/compatibility',
 })
 
