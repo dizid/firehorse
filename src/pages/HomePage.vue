@@ -234,7 +234,7 @@ const fireHorseYears = [
           <div class="absolute top-1/2 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-fire-500/30 to-transparent -translate-y-1/2 hidden md:block" />
 
           <!-- Years -->
-          <div class="flex flex-col md:flex-row justify-center items-center gap-6 md:gap-12 relative z-10">
+          <div class="flex flex-col md:flex-row justify-center items-center gap-6 md:gap-4 lg:gap-12 relative z-10">
             <div
               v-for="item in fireHorseYears"
               :key="item.year"
@@ -252,7 +252,7 @@ const fireHorseYears = [
                 v-if="item.highlight"
                 class="mt-4 text-fire-400 text-sm uppercase tracking-wider font-semibold animate-pulse"
               >
-                Next Fire Horse
+                2026–27
               </div>
             </div>
           </div>
@@ -399,7 +399,7 @@ const fireHorseYears = [
     <section class="py-20 px-4 bg-ash-950">
       <div class="container mx-auto max-w-4xl text-center">
         <GlassCard :glow="true" padding="p-12">
-          <FireText tag="h2" class="text-4xl sm:text-5xl md:text-6xl mb-6">
+          <FireText tag="h2" class="text-3xl sm:text-5xl md:text-6xl mb-6">
             Discover Your Fire Horse Connection
           </FireText>
           <p class="text-xl text-ash-300 mb-8 leading-relaxed">

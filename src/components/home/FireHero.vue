@@ -159,7 +159,7 @@ function scrollToFeatures() {
     <div class="relative z-10 container mx-auto px-4 py-20 text-center">
       <div class="max-w-5xl mx-auto space-y-8">
         <!-- Main title -->
-        <FireText tag="h1" class="text-6xl sm:text-7xl md:text-8xl lg:text-9xl leading-tight tracking-tight">
+        <FireText tag="h1" class="text-5xl min-[400px]:text-6xl sm:text-7xl md:text-8xl lg:text-9xl leading-tight tracking-tight">
           FireHorse 2026
         </FireText>
 

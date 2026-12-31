@@ -49,9 +49,9 @@ function formatDate(date: string) {
         <span>{{ formatDate(post.publishedAt) }}</span>
       </div>
 
-      <div class="flex items-center gap-3 mt-3 text-xs text-ash-400">
+      <div class="flex flex-wrap items-center gap-3 mt-3 text-xs text-ash-400">
         <span>{{ post.readTime }} min read</span>
-        <div class="flex gap-2">
+        <div class="flex flex-wrap gap-2">
           <span
             v-for="tag in post.tags.slice(0, 3)"
             :key="tag"

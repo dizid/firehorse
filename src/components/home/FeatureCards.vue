@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useRouter } from 'vue-router'
+import { RouterLink } from 'vue-router'
 import GlassCard from '@/components/ui/GlassCard.vue'
 
 interface Feature {
@@ -8,8 +8,6 @@ interface Feature {
   description: string
   route: string
 }
-
-const router = useRouter()
 
 const features: Feature[] = [
   {
@@ -37,10 +35,6 @@ const features: Feature[] = [
     route: '/blog',
   },
 ]
-
-function navigateTo(route: string) {
-  router.push(route)
-}
 </script>
 
 <template>
@@ -58,48 +52,52 @@ function navigateTo(route: string) {
 
       <!-- Feature cards grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <GlassCard
+        <RouterLink
           v-for="feature in features"
-          :key="feature.route"
-          :glow="true"
-          padding="p-8"
-          class="cursor-pointer transform transition-all duration-300 hover:-translate-y-2 hover:fire-glow-strong"
-          @click="navigateTo(feature.route)"
+          :key="feature.title"
+          :to="feature.route"
+          class="block rounded-2xl"
         >
-          <div class="text-center space-y-4">
-            <!-- Icon -->
-            <div class="text-6xl mb-4">
-              {{ feature.icon }}
+          <GlassCard
+            :glow="true"
+            padding="p-8"
+            class="h-full cursor-pointer transform transition-all duration-300 hover:-translate-y-2 hover:fire-glow-strong"
+          >
+            <div class="text-center space-y-4">
+              <!-- Icon -->
+              <div class="text-6xl mb-4">
+                {{ feature.icon }}
+              </div>
+
+              <!-- Title -->
+              <h3 class="text-2xl font-display font-bold text-fire-400">
+                {{ feature.title }}
+              </h3>
+
+              <!-- Description -->
+              <p class="text-ash-400 leading-relaxed">
+                {{ feature.description }}
+              </p>
+
+              <!-- Arrow indicator -->
+              <div class="pt-4 text-fire-500 opacity-0 group-hover:opacity-100 transition-opacity">
+                <svg
+                  class="w-6 h-6 mx-auto"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M13 7l5 5m0 0l-5 5m5-5H6"
+                  />
+                </svg>
+              </div>
             </div>
-
-            <!-- Title -->
-            <h3 class="text-2xl font-display font-bold text-fire-400">
-              {{ feature.title }}
-            </h3>
-
-            <!-- Description -->
-            <p class="text-ash-400 leading-relaxed">
-              {{ feature.description }}
-            </p>
-
-            <!-- Arrow indicator -->
-            <div class="pt-4 text-fire-500 opacity-0 group-hover:opacity-100 transition-opacity">
-              <svg
-                class="w-6 h-6 mx-auto"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M13 7l5 5m0 0l-5 5m5-5H6"
-                />
-              </svg>
-            </div>
-          </div>
-        </GlassCard>
+          </GlassCard>
+        </RouterLink>
       </div>
     </div>
   </section>

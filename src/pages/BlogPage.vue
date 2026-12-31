@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import BlogCard from '@/components/blog/BlogCard.vue'
 import { useSeo } from '@/composables/useSeo'
+import { withRetry } from '@/lib/with-retry'
 import type { BlogPost } from '@/types'
 
 useSeo({
@@ -65,11 +66,13 @@ const paginating = ref(false)
 // Initial page loads synchronously (awaited during setup) so vite-ssg bakes
 // real posts into the prerendered HTML instead of an empty grid.
 try {
-  const data = import.meta.env.SSR ? await fetchPostsFromDb(1) : await fetchPostsFromApi(1)
+  const data = import.meta.env.SSR ? await withRetry(() => fetchPostsFromDb(1)) : await fetchPostsFromApi(1)
   posts.value = data.posts
   currentPage.value = data.page
   totalPages.value = data.totalPages
 } catch (err) {
+  // Fail the build instead of publishing an error page
+  if (import.meta.env.SSR) throw err
   error.value = err instanceof Error ? err.message : 'An error occurred'
 }
 

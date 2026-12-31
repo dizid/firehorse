@@ -22,8 +22,8 @@ const birthYear = ref<number | null>(null)
 const birthMonth = ref<number | null>(null)
 const birthDay = ref<number | null>(null)
 
-// Generate year options (1924-2026)
-const yearOptions = Array.from({ length: 2026 - 1924 + 1 }, (_, i) => 2026 - i)
+// Generate year options (1924-2027: the Fire Horse year lasts until 5 February 2027)
+const yearOptions = Array.from({ length: 2027 - 1924 + 1 }, (_, i) => 2027 - i)
 
 // Generate month options
 const months = [
@@ -117,7 +117,7 @@ function goWithBirthdate() {
     <div class="mt-8 text-center">
       <button
         @click="showBirthdate = !showBirthdate"
-        class="text-ash-450 hover:text-fire-400 transition-colors text-sm inline-flex items-center gap-1.5 group"
+        class="text-ash-450 hover:text-fire-400 transition-colors text-sm inline-flex items-center gap-1.5 py-2 group"
       >
         <span class="border-b border-dashed border-ash-600 group-hover:border-fire-400/50 pb-0.5">
           Don't know your sign?

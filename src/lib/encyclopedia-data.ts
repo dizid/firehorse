@@ -699,7 +699,7 @@ Samuel Beckett revolutionized modern theater with his absurdist masterpieces. Hi
 
 ## 1966 Fire Horses
 
-The 1966 generation (January 21, 1966 – February 8, 1967) is now in their late 50s and early 60s — traditionally the age of greatest influence and accomplishment. Many have lived up to the Fire Horse reputation, becoming leaders in entertainment, business, sports, and social change.
+The 1966 generation (January 21, 1966 – February 8, 1967) is now around 60 — traditionally the age of greatest influence and accomplishment. Many have lived up to the Fire Horse reputation, becoming leaders in entertainment, business, sports, and social change.
 
 ### Janet Jackson (b. 1966)
 

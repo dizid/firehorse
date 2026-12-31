@@ -6,6 +6,7 @@ import { fileURLToPath, URL } from 'node:url'
 import { readFileSync, existsSync } from 'node:fs'
 import { neon } from '@neondatabase/serverless'
 import { CODE_BLOG_POSTS } from './src/content/blog-posts.mjs'
+import { withRetry } from './src/lib/with-retry'
 
 // Load .env.local for the build-time SSG step (Netlify CI provides env vars directly)
 if (existsSync('.env.local')) {
@@ -37,14 +38,11 @@ async function getBlogSlugs(): Promise<string[]> {
     console.warn('[vite-ssg] DATABASE_URL not set — blog posts will not be prerendered')
     return []
   }
-  try {
-    const sql = neon(process.env.DATABASE_URL)
-    const rows = await sql`SELECT slug FROM blog_posts WHERE is_published = true`
-    return rows.map((r: any) => r.slug as string)
-  } catch (err) {
-    console.warn('[vite-ssg] failed to query blog_posts:', (err as Error).message)
-    return []
-  }
+  // A failed query fails the build: publishing without the database posts would
+  // drop live pages.
+  const sql = neon(process.env.DATABASE_URL)
+  const rows = await withRetry(async () => sql`SELECT slug FROM blog_posts WHERE is_published = true`)
+  return rows.map((r: any) => r.slug as string)
 }
 
 export default defineConfig({

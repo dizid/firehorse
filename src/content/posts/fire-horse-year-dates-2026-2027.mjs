@@ -20,7 +20,7 @@ const content = `
 
 <p>The Four Pillars (BaZi) system and other fortune-telling traditions do not use Lunar New Year. They change the year at <em>Lichun</em> (立春, <em>risshun</em> in Japanese), the start of spring, when the sun reaches 315 degrees of ecliptic longitude. The Hong Kong Observatory lists "Spring Commences" on 4 February in both <a href="https://www.hko.gov.hk/en/gts/time/calendar/text/files/T2026e.txt" target="_blank" rel="noopener">2026</a> and <a href="https://www.hko.gov.hk/en/gts/time/calendar/text/files/T2027e.txt" target="_blank" rel="noopener">2027</a>.</p>
 
-<p>Because the year turns at a precise moment, the time of day matters on 4 February. Japan's National Astronomical Observatory gives the moment in Japan Standard Time: <a href="https://eco.mtk.nao.ac.jp/koyomi/yoko/2026/rekiyou262.html" target="_blank" rel="noopener">5:02 on 4 February 2026</a>, and <a href="https://eco.mtk.nao.ac.jp/koyomi/yoko/2027/rekiyou272.html" target="_blank" rel="noopener">10:46 on 4 February 2027</a>. China and Hong Kong are one hour behind Japan, so that is around 4:00 and 9:45 local time there. By this rule the Horse year runs from around 4 February 2026 to around 4 February 2027, with a Goat year starting just after.</p>
+<p>Because the year turns at a precise moment, the time of day matters on 4 February. Japan's National Astronomical Observatory gives the moment in Japan Standard Time: <a href="https://eco.mtk.nao.ac.jp/koyomi/yoko/2026/rekiyou262.html" target="_blank" rel="noopener">5:02 on 4 February 2026</a>, and <a href="https://eco.mtk.nao.ac.jp/koyomi/yoko/2027/rekiyou272.html" target="_blank" rel="noopener">10:46 on 4 February 2027</a>. China and Hong Kong are one hour behind Japan, so that is around 4:00 and 9:46 local time there. By this rule the Horse year runs from around 4 February 2026 to around 4 February 2027, with a Goat year starting just after.</p>
 
 <h2>Japan: the calendar year</h2>
 
@@ -38,7 +38,7 @@ const content = `
 
 <p><strong>Born 5 February 2027.</strong> Horse by Lunar New Year, because that year begins the next day. Goat by Lichun, which passed on 4 February. Goat in Japan.</p>
 
-<p><strong>Born 4 February 2027.</strong> The one real edge case. Under the solar rule it depends on the hour: before around 9:45 in China (10:46 in Japan) it is still Horse, after that Goat. If this is your baby, ask whoever will do the reading which time zone and which rule they use.</p>
+<p><strong>Born 4 February 2027.</strong> The one real edge case. Under the solar rule it depends on the hour: before around 9:46 in China (10:46 in Japan) it is still Horse, after that Goat. If this is your baby, ask whoever will do the reading which time zone and which rule they use.</p>
 
 <p><strong>Born 7 February 2027.</strong> Goat in every system.</p>
 
