@@ -11,9 +11,11 @@ import { useSeo } from '@/composables/useSeo'
 
 const { trackNewsletterSignup } = useAnalytics()
 
+// Evergreen title/description: explicit dates stay accurate after the
+// Fire Horse year ends on 5 February 2027 (T-1073).
 useSeo({
-  title: 'FireHorse 2026 — Year of the Fire Horse',
-  description: 'Celebrate the Year of the Fire Horse 2026. Encyclopedia, compatibility checker, zodiac tools, and more.',
+  title: 'Fire Horse 2026: Meaning, Traits and Dates | FireHorse',
+  description: 'The Fire Horse year runs from 17 February 2026 to 5 February 2027. Learn what a Fire Horse is, its traditional traits and previous Fire Horse years.',
   path: '/',
 })
 
@@ -122,6 +124,31 @@ const fireHorseYears = [
   <div class="min-h-screen bg-ash-950">
     <!-- Hero Section -->
     <FireHero />
+
+    <!-- Short "meaning" answer right under the hero, worded with explicit
+         dates so it stays true after the Fire Horse year ends (T-1073) -->
+    <section class="py-12 px-4 bg-ash-950">
+      <div class="container mx-auto max-w-3xl text-center">
+        <h2 class="text-3xl sm:text-4xl font-display font-bold mb-4">
+          <span class="fire-text">What does Fire Horse mean?</span>
+        </h2>
+        <p class="text-lg text-ash-300 leading-relaxed mb-4">
+          In Chinese astrology, a Fire Horse year combines the Horse with the Fire element.
+          This happens once every 60 years: 1846, 1906, 1966 and 2026, with the next one in 2086.
+          The current Fire Horse year runs from 17 February 2026 to 5 February 2027.
+          People born in these years are traditionally described as independent, energetic and charismatic.
+        </p>
+        <p class="text-ash-300 leading-relaxed">
+          For all 60 signs, compatibility and personal readings, visit our sister site
+          <a
+            href="https://wuxingzodiac.me/"
+            target="_blank"
+            rel="noopener"
+            class="text-fire-400 underline underline-offset-4 hover:text-fire-300 transition-colors"
+          >Wu Xing Zodiac</a>.
+        </p>
+      </div>
+    </section>
 
     <!-- Countdown Section -->
     <CountdownTimer />
